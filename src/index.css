@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+:root {
+  --pp-paper: #FFFFFF;
+  --pp-chalk: #F4F7FC;
+  --pp-mist: #E6EDFA;
+  --pp-border: #D5DEF0;
+  --pp-ink: #101B3F;
+  --pp-cobalt: #2B4FD8;
+  --pp-yellow: #FFC93C;
+  --pp-red: #C62833;
+  --pp-green: #15803D;
+
+  --font-heading: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: "Inter", "Noto Sans Devanagari", "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 24px;
+  --text-2xl: 36px;
+  --text-3xl: 64px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    color: var(--pp-ink);
+    background-color: var(--pp-chalk);
+  }
+
+  body,
+  button,
+  input,
+  select,
+  textarea,
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-body);
+    font-optical-sizing: auto;
+  }
+
+  svg text,
+  svg tspan {
+    font-family: var(--font-body);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display,
+  [data-heading-font="true"] {
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
+  }
+
+  h1 {
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  h3 {
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--pp-cobalt);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-price,
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.price-nowrap {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.hero-h1-fluid {
+  font-size: clamp(2.25rem, 3.6vw + 1.4rem, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.section-h2-fluid {
+  font-size: clamp(1.625rem, 2.2vw + 1rem, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+/* Hindi (:lang(hi)) typographic adjustments: generous leading, zero tight tracking, max weight 700, no clipping */
+html:lang(hi),
+body:lang(hi),
+div[lang="hi"],
+section[lang="hi"],
+article[lang="hi"] {
+  font-size: 17px;
+  line-height: 1.7;
+  letter-spacing: 0;
+  text-transform: none;
+  font-style: normal;
+  overflow-x: clip;
+}
+
+:lang(hi) :is(p, li) {
+  line-height: 1.7;
+  letter-spacing: 0;
+  text-transform: none;
+  font-style: normal;
+}
+
+p:lang(hi),
+li:lang(hi) {
+  font-size: 17px;
+}
+
+:lang(hi) :is(span, label, a, button, th, td) {
+  letter-spacing: 0;
+  text-transform: none;
+  font-style: normal;
+}
+
+:lang(hi) :is(h1, h2, h3, h4, .font-display, [data-heading-font="true"]) {
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+  font-style: normal;
+}
+
+:lang(hi) :is(h1, h2, h3, h4, .font-display, [data-heading-font="true"]).font-extrabold {
+  font-weight: 700;
+}
+
+:lang(hi) :is(button, a, th, td, [role="tab"], .rounded-\[6px\], .rounded-\[16px\]) {
+  height: auto;
+  min-height: fit-content;
+  overflow-wrap: break-word;
+}
+
+@media print {
+  html,
+  body {
+    font-family: var(--font-body);
+    font-size: 11pt;
+    line-height: 1.5;
+    background: #FFFFFF;
+    color: #101B3F;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display,
+  .font-display *,
+  [data-heading-font="true"],
+  [data-heading-font="true"] * {
+    font-family: var(--font-heading);
+  }
+
+  table,
+  td,
+  th,
+  p,
+  li {
+    font-family: var(--font-body);
+  }
+
+  .tabular-price,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+}
+
+.hero-graph-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 100%);
+}
+
+.shelf-locked-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(16, 27, 63, 0.14),
+    rgba(16, 27, 63, 0.14) 4px,
+    rgba(16, 27, 63, 0.04) 4px,
+    rgba(16, 27, 63, 0.04) 8px
+  );
+}

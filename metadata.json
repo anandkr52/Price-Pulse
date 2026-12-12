@@ -1,0 +1,6 @@
+{
+  "name": "Price Pulse",
+  "description": "Pricing intelligence for small businesses in India. Compare your product catalogue against legally sourced market prices with unit-price matching and margin guardrails.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
